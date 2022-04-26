@@ -19,3 +19,23 @@ Read further [here](https://github.com/Flash3388/FlashLib/wiki/Robot-Systems).
 Controlling a robot is basically controlling electronic devices on the robot which are connected to the robot computer. Those devices include actuators like motors or servos, as well as sensors like _gyroscopes_ and _ultrasonics_. 
 
 To interact with those device our software needs to able to read and write into IO ports on the robot computer. This is possible thanks to _WPILib_ which provides IO ability for _roboRIO_.
+
+### Operation Modes
+
+__FRC__ robots work in certain modes during the competition. This is reflected in the code, allowing programming to depend on the specific mode used.
+
+There are several modes of operation:
+- _disabled_: a safety mode in which the robot is meant to do nothing. Operation of electronics is automatically disabled.
+- _operator control_ (or _teleop_): for when the robot is meant to be directly controlled by a human operator using controllers (joysticks).
+- _autonomous_: for when the robot is meant to operate independently without human operators. In here, programmers have to designate an algorithm which operates without human intervention (based entirely on sensors).
+- _test_: this mode doesn't have any specific usage other then testing robot operations outside of competition. Especially useful when wanting to avoid touching other modes to test parts of the code.
+
+
+### Robot Control Loop
+
+Unlike desktop programs or applications, robot software is built iteratively, meaning that our robot is managed by a loop. __FlashLib__ provides robots with a loop which runs while the robot is operational, and from this loop user code is called. The loop takes care of different operation modes and allows our robot to operate without a stop.
+
+### Driver Station
+
+The _FRC DriverStation_ is a desktop program capable of communicating with the robot to control its operations. It is capable of controlling the  _operation modes_ of the robot and providing some feedback.
+

@@ -39,3 +39,5 @@ Unlike desktop programs or applications, robot software is built iteratively, me
 
 The _FRC DriverStation_ is a desktop program capable of communicating with the robot to control its operations. It is capable of controlling the  _operation modes_ of the robot and providing some feedback.
 
+## Getting Started
+

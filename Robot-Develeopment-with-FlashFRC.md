@@ -109,3 +109,18 @@ public class Robot extends DelegatingRobotControl implements IterativeFrcRobot {
     }
 }
 ```
+
+### Implementing Methods in Robot
+
+There are quite a few methods to implement in the `Robot` class, each with a different purpose.
+
+The constructor `public Robot(FrcRobotControl robotControl)` is called on robot startup and is meant to be used to initialize the different parts of the robot. Things like electronics and such.
+
+`public void robotPeriodic()` is called every ~20ms while the robot is operational. Can be used to monitor and update things periodically.
+
+#### Operation Modes
+
+Each operation mode, as provided by the _Driver Station_ has several related methods:
+- `init` (e.g. `disabledInit`): called once when entering this mode to perform initialization logic related to this mode.
+- `periodic` (e.g. `disabledPeriodic`): called every ~20ms to perform periodic logic in the mode. Basically acting like a loop and can contain the main logic of the mode.
+- `exit` (optional) (e.g. `disabledExit`): called once when exiting this mode and switching to another mode.

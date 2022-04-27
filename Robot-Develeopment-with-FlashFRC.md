@@ -143,3 +143,98 @@ Some notable ones among them are:
 - `Logger`: for logging information either to a file or directly to the _Driver Station_.
 - `Clock`: provides current timestamp according to the on-board _FPGA_ clock.
 - `Scheduler`: responsible for scheduling operation of `Action`s (we'll talk about those later).
+
+### Building and Deploying
+
+The robot project is based on the _gradle_ build system, with configurations to properly build the code and how to deploy it. To work with _gradle_ we need to open a command-line in the directory of the project. Some IDEs may have a built-in one.
+
+To build, run the command:
+
+```
+gradlew build
+```
+
+When building, some dependencies may be needed and will be automatically downloaded. This will require to be connected to the internet, or it will fail. The downloads are cached and will only be needed once-in-a-while.
+
+Once the code is built, connect the computer to the robot (either via cable or wifi) and run:
+
+```
+gradlew deploy
+```
+
+The code should now start running on the robot. Note that the code will be saved on the robot even after a restart, so no need to upload it each time, only after modifying it.
+
+## Example
+
+Let's write a simple robot code that writes to the log when starting and when entering a mode. Download and open the template (as mentioned previously) and open the `Robot.java` file.
+
+We'll simple add some uses of the robot logger.
+
+```java
+package frc.team3388.robot;
+
+import com.flash3388.flashlib.frc.robot.FrcRobotControl;
+import com.flash3388.flashlib.frc.robot.base.iterative.IterativeFrcRobot;
+import com.flash3388.flashlib.robot.base.DelegatingRobotControl;
+
+public class Robot extends DelegatingRobotControl implements IterativeFrcRobot {
+
+    public Robot(FrcRobotControl robotControl) {
+        super(robotControl);
+
+        getLogger().info("Hello World");
+    }
+
+    @Override
+    public void disabledInit() {
+        getLogger().info("Hello Disabled");
+    }
+
+    @Override
+    public void disabledPeriodic() {
+
+    }
+
+    @Override
+    public void teleopInit() {
+        getLogger().info("Hello Teleop");
+    }
+
+    @Override
+    public void teleopPeriodic() {
+
+    }
+
+    @Override
+    public void autonomousInit() {
+        getLogger().info("Hello Autonomous");
+    }
+
+    @Override
+    public void autonomousPeriodic() {
+
+    }
+
+    @Override
+    public void testInit() {
+        getLogger().info("Hello Test");
+    }
+
+    @Override
+    public void testPeriodic() {
+
+    }
+
+    @Override
+    public void robotPeriodic() {
+
+    }
+
+    @Override
+    public void robotStop() {
+
+    }
+}
+```
+
+You can now build and upload this to your robot. Open _Driver Station_ and watch the log console. Now play with the modes (switching between them) and see the prints from the log.

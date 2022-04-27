@@ -124,3 +124,22 @@ Each operation mode, as provided by the _Driver Station_ has several related met
 - `init` (e.g. `disabledInit`): called once when entering this mode to perform initialization logic related to this mode.
 - `periodic` (e.g. `disabledPeriodic`): called every ~20ms to perform periodic logic in the mode. Basically acting like a loop and can contain the main logic of the mode.
 - `exit` (optional) (e.g. `disabledExit`): called once when exiting this mode and switching to another mode.
+
+We can view the execution of code in a specific mode as following this pseudo-code:
+```
+init()
+while inMode()
+    periodic()
+    doInternalStuff() // for 20ms or so
+exit()
+```
+
+#### Accessing Robot Resources
+
+There are several _resources_ provided for our usage in controlling the robot. These are exported via the `RobotControl` interface and accessible directly in the robot class (or globally with `RunningRobot.getControl()`).
+
+Some notable ones among them are:
+- `HidInterface`: provides access to _Human Interface Devices_ (joysticks, gamepads) which are connected to the _Driver Station_.
+- `Logger`: for logging information either to a file or directly to the _Driver Station_.
+- `Clock`: provides current timestamp according to the on-board _FPGA_ clock.
+- `Scheduler`: responsible for scheduling operation of `Action`s (we'll talk about those later).

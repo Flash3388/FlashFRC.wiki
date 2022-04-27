@@ -41,3 +41,71 @@ The _FRC DriverStation_ is a desktop program capable of communicating with the r
 
 ## Getting Started
 
+Before starting to write any code we must first prepare a project. _WPILib_ uses _gradle_ as it's preferred build system and has most of the things required already prepared for use. But we still have to create the project and configure it correctly. Instead of doing so manually, we will be using a pre-made template, which may be acquired [here](https://github.com/Flash3388/Flashlib-Frc-Template). Simply download it and open it in your preferred IDE.
+
+The template is filled with quite a few files. But for now we only care about `Robot.java` (located under `src/main/java/frc.team3388.robot`).
+
+```java
+package frc.team3388.robot;
+
+import com.flash3388.flashlib.frc.robot.FrcRobotControl;
+import com.flash3388.flashlib.frc.robot.base.iterative.IterativeFrcRobot;
+import com.flash3388.flashlib.robot.base.DelegatingRobotControl;
+
+public class Robot extends DelegatingRobotControl implements IterativeFrcRobot {
+
+    public Robot(FrcRobotControl robotControl) {
+        super(robotControl);
+    }
+
+    @Override
+    public void disabledInit() {
+
+    }
+
+    @Override
+    public void disabledPeriodic() {
+
+    }
+
+    @Override
+    public void teleopInit() {
+
+    }
+
+    @Override
+    public void teleopPeriodic() {
+
+    }
+
+    @Override
+    public void autonomousInit() {
+
+    }
+
+    @Override
+    public void autonomousPeriodic() {
+
+    }
+
+    @Override
+    public void testInit() {
+
+    }
+
+    @Override
+    public void testPeriodic() {
+
+    }
+
+    @Override
+    public void robotPeriodic() {
+
+    }
+
+    @Override
+    public void robotStop() {
+
+    }
+}
+```
